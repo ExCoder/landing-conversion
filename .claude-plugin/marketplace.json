@@ -1,0 +1,15 @@
+{
+  "name": "landing-conversion",
+  "owner": {
+    "name": "ExCoder",
+    "url": "https://github.com/ExCoder"
+  },
+  "plugins": [
+    {
+      "name": "landing-conversion",
+      "source": "./",
+      "description": "Conversion landing pages for any niche, without fake social proof."
+    }
+  ],
+  "description": "Landing pages that have to convert: one skill for structure, copy, honest urgency and a mobile-first build."
+}

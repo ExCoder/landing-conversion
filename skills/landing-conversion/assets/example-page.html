@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пример: Дари — конверсионный лендинг</title>
+<!-- Worked example for the landing-conversion skill. Media paths (/clips/...) belong to the original project; swap in your own. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0b0b0f;--muted:#5b5b66;--line:#e7e7ec;--soft:#f4f4f6;--red:#e8002a;--red-deep:#c40024;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:17px/1.5 'Wix Madefor Text',system-ui;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3{font-family:'Wix Madefor Display';font-weight:800;letter-spacing:-.035em;line-height:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+video{display:block;object-fit:cover}
+section{padding:110px 0}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:68px;padding:0 40px;border-radius:999px;background:var(--red);color:#fff;font:700 19px 'Wix Madefor Text';box-shadow:0 4px 0 var(--red-deep);white-space:nowrap}
+.cta.xl{height:84px;padding:0 56px;font-size:22px}
+.micro{margin-top:16px;color:var(--muted);font-size:14px;font-weight:500}
+.micro b{color:var(--red)}
+.need{border:2px dashed #c9c9d2;color:#8a8a96;font-size:13px;font-weight:600;border-radius:16px;display:grid;place-items:center;text-align:center;padding:10px}
+.ctarow{text-align:center;margin-top:64px}
+
+/* 1. HERO: offer owns the screen, no menu */
+.top{height:72px;display:flex;align-items:center}
+.logo{font:800 26px 'Wix Madefor Display';letter-spacing:-.04em}.logo i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-left:3px}
+.hero{padding:10px 0 70px;background:var(--soft)}
+.hero .grid{display:grid;grid-template-columns:1.35fr .65fr;gap:90px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,4.6vw,4.4rem)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{margin:24px 0 0;font-size:21px;max-width:34ch;color:#2b2b33}
+.field{margin-top:36px;background:#fff;border-radius:28px;padding:10px;box-shadow:0 0 0 1.5px var(--line);max-width:620px}
+.field .in{height:60px;display:flex;align-items:center;padding:0 18px;font-size:18px;color:var(--muted)}
+.field .cta{width:100%;height:72px;font-size:20px}
+.hero .vid{position:relative;justify-self:end;width:300px}
+.hero .vid video{width:100%;aspect-ratio:9/16;border-radius:32px}
+.hero .vid .q{position:absolute;left:-80px;top:40px;width:220px;background:#fff;border-radius:20px 20px 20px 6px;padding:14px 16px;font-size:15px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.2)}
+.hero .vid .q small{display:block;color:var(--muted);font-weight:500;font-size:12px;margin-bottom:4px}
+.hero .vid .t{position:absolute;right:-18px;bottom:60px;background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:14px}
+
+/* 2. FACTS strip */
+.facts{padding:0;border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:28px 20px 28px 0;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center}
+.facts b{white-space:nowrap;font:800 30px 'Wix Madefor Display';letter-spacing:-.03em;flex:none}
+
+/* 3. PAINS: the one dark section */
+.pains{background:var(--ink);color:#fff}
+.pains h2{font-size:clamp(2.4rem,4.6vw,4rem);max-width:16ch}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+.pain{background:#18181f;border-radius:24px;padding:30px}
+.pain p{font:700 25px/1.2 'Wix Madefor Display';letter-spacing:-.02em}
+.pain span{display:flex;gap:10px;margin-top:18px;color:#c9c9d2;font-size:17px}
+.pain span:before{content:'✓';color:#fff;font-weight:800}
+
+/* 4. SOLUTION */
+.sol .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.demo{display:flex;align-items:center;gap:18px}
+.demo .phrase{flex:1;background:var(--soft);border-radius:24px;padding:24px;font:700 22px/1.2 'Wix Madefor Display'}
+.demo .phrase small{display:block;font:500 13px 'Wix Madefor Text';color:var(--muted);margin-bottom:8px}
+.demo .arr{font-size:30px;font-weight:800}
+.demo video{width:220px;aspect-ratio:9/16;border-radius:26px}
+.sol h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.ben{list-style:none;margin-top:30px;display:grid;gap:14px}
+.ben li{display:flex;gap:14px;font-size:18px;font-weight:500}
+.ben li:before{content:'';flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* 5. REVIEWS slots */
+.rev{background:var(--soft)}
+.rev h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.rcard{background:#fff;border-radius:24px;padding:26px;min-height:250px;display:flex;flex-direction:column;gap:16px}
+.rcard .who{display:flex;gap:12px;align-items:center}.rcard .ph{width:52px;height:52px;border-radius:50%;padding:0;font-size:10px}
+.rcard q{font-size:17px;quotes:none;color:#8a8a96;flex:1}
+
+/* 6. TIMER + PRICING */
+.timer{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}
+.timer .lab{font:800 28px 'Wix Madefor Display';letter-spacing:-.02em}
+.timer .clock{display:flex;gap:8px}
+.timer .clock div{background:var(--red);color:#fff;border-radius:16px;width:86px;height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 40px/1 'Wix Madefor Display';font-variant-numeric:tabular-nums}
+.timer .clock small{font:600 12px 'Wix Madefor Text';opacity:.85;margin-top:6px}
+.plans{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:center;margin-top:56px}
+.plan{border:1.5px solid var(--line);border-radius:28px;padding:32px;min-height:380px;display:flex;flex-direction:column;gap:14px}
+.plan h3{font-size:26px}.plan .price{font:800 48px 'Wix Madefor Display';letter-spacing:-.04em}
+.plan ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:16px;flex:1}
+.plan.main{border:3px solid var(--ink);min-height:460px;position:relative;box-shadow:0 30px 60px -30px rgba(11,11,15,.3)}
+.plan.main .badge{position:absolute;top:-16px;left:32px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+.left{font-weight:700;font-size:15px}.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;width:100%;background:var(--red)}
+.plan .cta{width:100%}
+.plan .price.need{font:600 13px 'Wix Madefor Text';letter-spacing:0}
+.plan .ghost{height:56px;border-radius:999px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:600;color:var(--muted)}
+
+/* 7. GUARANTEE */
+.guar{padding:0 0 110px}
+.guar .box{display:flex;gap:28px;align-items:center;background:var(--soft);border-radius:28px;padding:36px 40px}
+.guar svg{flex:none}
+.guar p{font:700 24px/1.25 'Wix Madefor Display';letter-spacing:-.02em;max-width:46ch}
+
+/* 8. FAQ */
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq h2{font-size:clamp(2.4rem,4.6vw,4rem)}
+.qa div{border-bottom:1.5px solid var(--line);padding:22px 0}
+.qa b{font:700 21px 'Wix Madefor Display';letter-spacing:-.02em;display:flex;justify-content:space-between}
+.qa p{color:var(--muted);margin-top:8px}
+
+/* 9. FINAL */
+.final{text-align:center;padding:130px 0 150px;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(3rem,6.4vw,5.6rem);max-width:14ch;margin:0 auto}
+.final .cta{margin-top:48px}
+.final .timer{margin-top:40px}.final .timer .clock div{width:64px;height:68px;font-size:28px;border-radius:12px}.final .timer .lab{font-size:20px}
+
+/* sticky + exit popup + note */
+.sticky{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:50;display:flex;align-items:center;gap:20px;background:#fff;padding:10px 10px 10px 26px;border-radius:999px;box-shadow:0 12px 40px -10px rgba(11,11,15,.35)}
+.sticky span{font-weight:600;font-size:15px}.sticky b{color:var(--red)}
+.sticky.on{transform:translate(-50%,0)}
+.sticky .cta{height:56px;font-size:17px;padding:0 28px;box-shadow:none}
+.pop-bg{position:fixed;inset:0;z-index:60;background:rgba(11,11,15,.5);display:none;place-items:center;padding:16px}.pop-bg.on{display:grid}
+.pop{position:relative;max-width:100%;width:420px;background:#fff;border-radius:28px;padding:32px;box-shadow:0 40px 80px -20px rgba(11,11,15,.45)}
+.pop .x{position:absolute;right:18px;top:14px;font-size:22px;color:var(--muted)}
+.pop h3{font-size:28px}.pop p{color:var(--muted);margin:10px 0 18px;font-size:15px}
+.pop .em{height:56px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--muted)}
+.pop .cta{width:100%;margin-top:10px;height:60px;font-size:18px;box-shadow:none}
+.pop .no{text-align:center;margin-top:12px;font-size:14px;color:var(--muted)}
+.pop .tag{position:absolute;left:-12px;top:-12px;background:#ffc83d;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;transform:rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.sticky{transition:none}}
+@media (max-width:820px){
+ section{padding:72px 0}
+ .hero{padding-bottom:48px}.hero .grid{grid-template-columns:1fr;gap:32px}
+ .hero .grid>*{min-width:0}.hero h1{font-size:2.05rem;overflow-wrap:anywhere}.hero .sub{font-size:18px}.field .in{height:auto;padding:10px 12px;font-size:16px}.micro{font-size:13px}
+ .hero .vid{justify-self:center;width:min(260px,70vw)}.hero .vid .q{left:-30px;width:180px;font-size:13px}.hero .vid .t{right:-8px}
+ .field .cta{font-size:17px}
+ .facts .wrap{grid-template-columns:1fr 1fr}.facts div{padding:18px 10px 18px 0;font-size:13px}.facts b{font-size:22px}
+ .pgrid,.rgrid,.plans,.sol .grid,.faq .grid{grid-template-columns:1fr}
+ .demo video{width:150px}.demo .phrase{font-size:17px}
+ .plan,.plan.main{min-height:0}
+ .timer .clock div{width:64px;height:70px;font-size:28px}
+ .guar .box{flex-direction:column;align-items:flex-start;padding:26px}.guar p{font-size:19px}
+ .cta.xl{height:72px;padding:0 28px;font-size:18px}
+ .sticky{left:12px;right:12px;bottom:12px;transform:translateY(140%);justify-content:space-between;padding-left:18px}
+ .sticky.on{transform:none}.sticky span:first-child{font-size:13px}
+ .pop-bg{place-items:end center;padding:0}.pop{width:100%;border-radius:28px 28px 0 0}
+ body{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="wrap top"><div class="logo">Дари<i></i></div></div>
+  <div class="wrap grid">
+    <div>
+      <h1>Видеопоздравление за&nbsp;<em>1&nbsp;минуту</em> из&nbsp;одной фразы</h1>
+      <p class="sub">Опиши, что должно случиться. Через минуту у тебя 5-секундное видео, которого нет ни у кого.</p>
+      <div class="field"><div class="in">Например: кот в колпаке задувает свечи на торте</div><span class="cta">Создать видео бесплатно →</span></div>
+      <p class="micro"><b>0 ₽</b> · 3 видео сегодня · Без регистрации · Готово за ≈1 минуту</p>
+    </div>
+    <div class="vid">
+      <div class="q"><small>Фраза:</small>«Рыжий кот в праздничном колпаке задувает свечи на торте»</div>
+      <video src="/clips/cat-candles-hd.mp4" poster="/clips/cat-candles.jpg" autoplay muted loop playsinline></video>
+      <span class="t">Готово за ≈1 мин</span>
+    </div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap">
+  <div><b>100%</b>видео на этой странице сделаны Дари</div>
+  <div><b>≈1 мин</b>от фразы до готового видео</div>
+  <div><b>3</b>бесплатных видео в день, пока идёт тест</div>
+  <div><b>1 тап</b>и видео уже в мессенджере</div>
+</div></section>
+
+<section class="pains"><div class="wrap">
+  <h2>Знакомо?</h2>
+  <div class="pgrid">
+    <div class="pain"><p>«Праздник завтра, а подарка всё ещё нет»</p><span>Видео готово через минуту. Даже в 23:59.</span></div>
+    <div class="pain"><p>«Все открытки из интернета одинаковые»</p><span>Сюжет придумываешь ты. Такого видео нет ни у кого.</span></div>
+    <div class="pain"><p>«Хочу видео, но монтировать не умею»</p><span>Одна фраза и 6 кнопок. Ни одной программы.</span></div>
+    <div class="pain"><p>«Пишу “С днём рождения!” и понимаю, что мало»</p><span>5 секунд, где кот задувает свечи. Это запомнят.</span></div>
+  </div>
+  <div class="ctarow"><span class="cta">Создать видео бесплатно →</span><p class="micro" style="color:#9a9aa6">Осталось <b>3 из 3</b> бесплатных видео сегодня</p></div>
+</div></section>
+
+<section class="sol"><div class="wrap grid">
+  <div class="demo">
+    <div class="phrase"><small>Ты пишешь:</small>Щенок в бабочке выпрыгивает из подарочной коробки</div>
+    <span class="arr">→</span>
+    <video src="/clips/puppy-box-hd.mp4" poster="/clips/puppy-box.jpg" autoplay muted loop playsinline></video>
+  </div>
+  <div>
+    <h2>Ты пишешь фразу. Дари снимает видео.</h2>
+    <ul class="ben">
+      <li>Придумываешь сюжет одной фразой, без шаблонов</li>
+      <li>Получаешь видео примерно через 60 секунд</li>
+      <li>Добавляешь своё фото, и видео начинается с него</li>
+      <li>Выбираешь формат: 9:16 для сторис, 16:9, 1:1</li>
+      <li>Отправляешь в любой мессенджер одной кнопкой</li>
+      <li>Делаешь 3 видео в день бесплатно, пока идёт тест</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+  <h2>Что говорят первые</h2>
+  <div class="rgrid">
+    <div class="rcard"><div class="who"><span class="need ph">фото</span><div class="need" style="padding:6px 12px">имя · повод</div></div><q>«Думала, что [сомнение], но [что произошло]»</q><div class="need">NEED: реальный отзыв №1 с преодолённым сомнением</div></div>
+    <div class="rcard"><div class="who"><span class="need ph">фото</span><div class="need" style="padding:6px 12px">имя · повод</div></div><q>«[конкретный результат]»</q><div class="need">NEED: реальный отзыв №2</div></div>
+    <div class="rcard"><div class="who"><span class="need ph">фото</span><div class="need" style="padding:6px 12px">имя · повод</div></div><q>«[конкретный результат]»</q><div class="need">NEED: реальный отзыв №3</div></div>
+  </div>
+</div></section>
+
+<section class="price"><div class="wrap">
+  <div class="timer"><span class="lab">До 8 Марта осталось</span><div class="clock" id="t1"></div></div>
+  <div class="plans">
+    <div class="plan"><h3>1 видео</h3><div class="price need" style="height:64px">NEED: цена</div><ul><li>5 секунд, 480p</li><li>Своё фото первым кадром</li></ul><span class="ghost">Выбрать</span></div>
+    <div class="plan main"><span class="badge">Действует во время теста</span><h3>Сегодня</h3><div class="price">0 ₽</div><ul><li>До 3 видео в день</li><li>Все поводы и форматы</li><li>Скачать и переслать</li></ul>
+      <div><div class="left">Осталось 3 из 3 бесплатных видео сегодня</div><div class="bar"><span></span></div></div><span class="cta">Забрать бесплатное видео</span></div>
+    <div class="plan"><h3>Пакет на праздники</h3><div class="price need" style="height:64px">NEED: цена</div><ul><li>Несколько видео на все поводы</li></ul><span class="ghost">Выбрать</span></div>
+  </div>
+</div></section>
+
+<section class="guar"><div class="wrap"><div class="box">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0b0b0f" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+  <p>Не понравилось? Просто сделай ещё одно. Нейросеть каждый раз снимает по-новому, а сегодня у тебя 3 бесплатные попытки.</p>
+</div></div></section>
+
+<section class="faq" style="padding-top:0"><div class="wrap grid">
+  <h2>Ещё сомневаешься?</h2>
+  <div class="qa">
+    <div><b>Это дорого? <span>−</span></b><p>Сейчас 0 ₽: до 3 видео в день. Попробуй до того, как платить.</p></div>
+    <div><b>А у меня получится? <span>−</span></b><p>Если умеешь написать сообщение, получится. Дальше 6 кнопок.</p></div>
+    <div><b>Нет времени разбираться <span>−</span></b><p>Весь путь занимает около минуты. Видео придёт и на почту.</p></div>
+    <div><b>А если видео не понравится? <span>−</span></b><p>Сделай ещё одно с той же фразой. Каждый раз получается по-новому.</p></div>
+    <div><b>Чем это лучше открытки? <span>−</span></b><p>Открытку уже видели. Твоё видео появилось минуту назад и только для одного человека.</p></div>
+  </div>
+</div></section>
+
+<section class="final" id="final"><div class="wrap">
+  <h2>Через минуту у тебя будет подарок</h2>
+  <span class="cta xl">Создать видео бесплатно →</span>
+  <div class="timer"><span class="lab">До 8 Марта</span><div class="clock" id="t2"></div></div>
+  <p class="micro">Не понравится — сделаешь ещё одно · 3 бесплатных видео сегодня</p>
+</div></section>
+
+<!-- exit-intent popup: once per session, dismissal remembered 7 days; Esc, × and click outside close it. action="#" is a placeholder: point it at the real endpoint. -->
+<div class="pop-bg" id="exit"><div class="pop" role="dialog" aria-modal="true" aria-labelledby="exit-h"><button class="x" aria-label="Закрыть" style="border:0;background:none;cursor:pointer">×</button><h3 id="exit-h">Уже уходишь? Напомним за день до 8 Марта</h3><p>Одно письмо 7 марта. Чтобы подарок не пришлось искать в последний момент.</p><form method="post" action="#" onsubmit="event.preventDefault();closeExit()"><input class="em" type="email" required placeholder="твоя@почта.ru" aria-label="Email" style="width:100%;font:inherit"><button class="cta" style="border:0;cursor:pointer">Напомнить мне</button></form><button class="no" style="border:0;background:none;width:100%;cursor:pointer" onclick="closeExit()">Не надо</button></div></div>
+
+<div class="sticky"><span>Осталось <b>3 из 3</b> бесплатных видео сегодня</span><span class="cta">Создать видео</span></div>
+
+<script>
+// real deadline: 8 March 2027 00:00 Moscow time
+const end = Date.parse('2027-03-08T00:00:00+03:00');
+function tick(){let s=Math.max(0,(end-Date.now())/1000|0);const d=s/86400|0;s%=86400;const h=s/3600|0;s%=3600;const m=s/60|0;s%=60;
+ const html=[[d,'дней'],[h,'часов'],[m,'минут'],[s,'секунд']].map(([v,l])=>`<div>${String(v).padStart(2,'0')}<small>${l}</small></div>`).join('');
+ t1.innerHTML=html;t2.innerHTML=html}
+tick();setInterval(tick,1000);
+
+// sticky CTA: visible after the hero, hidden while the final CTA is on screen
+const sticky=document.querySelector('.sticky');let pastHero=false,atFinal=false;
+const upd=()=>sticky.classList.toggle('on',pastHero&&!atFinal);
+new IntersectionObserver(([e])=>{pastHero=!e.isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(([e])=>{atFinal=e.isIntersecting;upd()}).observe(final);
+// exit intent: cursor leaves through the top (desktop) or 45 s idle (any device)
+const KEY='exit-dismissed-until',exitEl=document.getElementById('exit');let shown=sessionStorage.getItem('exit-shown');
+function openExit(){if(shown||Date.now()<+localStorage.getItem(KEY))return;shown=1;sessionStorage.setItem('exit-shown',1);exitEl.classList.add('on');exitEl.querySelector('input').focus()}
+function closeExit(){exitEl.classList.remove('on');localStorage.setItem(KEY,Date.now()+7*864e5)}
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)openExit()});
+let idle;const arm=()=>{clearTimeout(idle);idle=setTimeout(openExit,45000)};['scroll','pointerdown','keydown'].forEach(t=>addEventListener(t,arm,{passive:true}));arm();
+exitEl.addEventListener('click',e=>{if(e.target===exitEl||e.target.classList.contains('x'))closeExit()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&exitEl.classList.contains('on'))closeExit()});
+
+</script>
+</body>
+</html>

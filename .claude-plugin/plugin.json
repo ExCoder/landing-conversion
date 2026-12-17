@@ -1,0 +1,23 @@
+{
+  "name": "landing-conversion",
+  "displayName": "Landing Conversion",
+  "version": "1.0.0",
+  "description": "Conversion landing pages for any niche: brief, 10-block structure, copy with A/B headlines, honest urgency and social proof, sticky CTA, exit popup, mobile-first build and a browser check.",
+  "author": {
+    "name": "ExCoder",
+    "url": "https://github.com/ExCoder"
+  },
+  "homepage": "https://excoder.github.io/landing-conversion/",
+  "repository": "https://github.com/ExCoder/landing-conversion",
+  "license": "MIT",
+  "keywords": [
+    "landing-page",
+    "conversion",
+    "cro",
+    "copywriting",
+    "marketing",
+    "a-b-testing",
+    "russian"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

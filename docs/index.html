@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>landing-conversion — скилл для лендингов, которые обязаны продавать</title>
+<meta name="description" content="Скилл для Claude: бриф, 10 блоков, тексты с A/B-заголовками, честная срочность, sticky-кнопка, popup на выходе и проверка в браузере. Для 8 ниш.">
+<meta property="og:title" content="landing-conversion — лендинги, которые обязаны продавать">
+<meta property="og:description" content="10 блоков · 8 ниш · 2 заголовка для A/B · 0 выдуманных отзывов">
+<meta property="og:image" content="https://excoder.github.io/landing-conversion/img/four-versions.jpg">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@700;800&family=Wix+Madefor+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0f;--muted:#5b5b66;--line:#e7e7ec;--soft:#f4f4f6;--red:#e8002a;--red-deep:#c40024;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.5 'Wix Madefor Text',system-ui;color:var(--ink);background:#fff;overflow-x:hidden;padding-bottom:90px}
+h1,h2,h3{font-family:'Wix Madefor Display';font-weight:800;letter-spacing:-.035em;line-height:1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+section{padding:110px 0}
+h2{font-size:clamp(2.2rem,4.6vw,4rem);max-width:18ch}
+a{color:inherit}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:68px;padding:0 40px;border-radius:999px;background:var(--red);color:#fff;font:700 19px 'Wix Madefor Text';box-shadow:0 4px 0 var(--red-deep);text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-1px)}.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-deep)}
+.cta:focus-visible,.copy:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.micro{margin-top:16px;color:var(--muted);font-size:14px;font-weight:500}
+.ctarow{text-align:center;margin-top:64px}
+
+.top{height:72px;display:flex;align-items:center;gap:12px;font:800 22px 'Wix Madefor Display';letter-spacing:-.03em}
+.top img{width:34px;height:34px;border-radius:9px}
+.hero{background:var(--soft);padding:10px 0 80px}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero .grid>*{min-width:0}
+.hero h1{font-size:clamp(2.6rem,5.4vw,5rem)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero .sub{margin-top:24px;font-size:21px;max-width:34ch;color:#2b2b33}
+.hero .act{margin-top:40px}
+.hero .shot{border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(11,11,15,.45);aspect-ratio:4/5;background:#fff}
+.hero .shot img{width:100%;display:block}
+
+.facts{padding:0;border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.facts div{padding:28px 16px 28px 0;font-weight:600;font-size:15px;display:flex;gap:12px;align-items:center}
+.facts b{font:800 34px 'Wix Madefor Display';letter-spacing:-.03em;white-space:nowrap}
+
+.pains{background:var(--ink);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:56px}
+.pain{background:#18181f;border-radius:24px;padding:30px}
+.pain p{font:700 24px/1.2 'Wix Madefor Display';letter-spacing:-.02em}
+.pain span{display:flex;gap:10px;margin-top:18px;color:#c9c9d2}
+.pain span:before{content:'✓';color:#fff;font-weight:800}
+.pains .micro{color:#9a9aa6}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.step{border:1.5px solid var(--line);border-radius:24px;padding:28px}
+.step b{display:block;font:800 52px/1 'Wix Madefor Display';color:var(--red);letter-spacing:-.05em}
+.step h3{font-size:24px;margin-top:14px}.step p{margin-top:8px;color:var(--muted);font-size:16px}
+
+.ex{background:var(--soft)}
+.ex .row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-top:56px;align-items:start}
+.ex figure{background:#fff;border-radius:20px;padding:12px}
+.ex figure div{border-radius:12px;overflow:hidden;max-height:640px}
+.ex img{width:100%;display:block}
+.ex figcaption{font-size:14px;font-weight:600;padding:12px 4px 2px}
+
+table{width:100%;border-collapse:collapse;margin-top:48px;font-size:17px}
+th{text-align:left;font:700 14px 'Wix Madefor Text';color:var(--muted);padding:0 20px 14px 0;border-bottom:1.5px solid var(--ink)}
+td{padding:20px 20px 20px 0;border-bottom:1.5px solid var(--line);vertical-align:top}
+td:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);width:42%}
+td:last-child{font-weight:600}
+
+.install{background:var(--ink);color:#fff}
+.install .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:48px}
+.box{background:#18181f;border-radius:24px;padding:28px;min-width:0}
+.box h3{font-size:22px}.box p{color:#c9c9d2;margin-top:8px;font-size:15px}
+.cmd{display:flex;align-items:center;gap:10px;margin-top:16px;background:#000;border-radius:14px;padding:12px 12px 12px 18px;font:500 15px ui-monospace,Menlo,monospace;overflow:hidden}
+.cmd code{flex:1;min-width:0;white-space:nowrap;overflow:auto}
+.copy{flex:none;height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--ink);font:600 14px 'Wix Madefor Text';cursor:pointer}
+
+.faq .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa div{border-bottom:1.5px solid var(--line);padding:22px 0}
+.qa b{font:700 21px 'Wix Madefor Display';letter-spacing:-.02em}
+.qa p{color:var(--muted);margin-top:8px}
+
+.final{text-align:center;padding:130px 0 140px;border-top:1px solid var(--line)}
+.final h2{font-size:clamp(2.8rem,6.4vw,5.6rem);max-width:14ch;margin:0 auto}
+.final .cta{margin-top:48px;height:84px;padding:0 56px;font-size:22px}
+footer{padding:28px 0;font-size:14px;color:var(--muted)}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.sticky{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.16,1,.3,1);z-index:50;display:flex;align-items:center;gap:20px;background:#fff;padding:10px 10px 10px 26px;border-radius:999px;box-shadow:0 12px 40px -10px rgba(11,11,15,.35)}
+.sticky.on{transform:translate(-50%,0)}
+.sticky span{font-weight:600;font-size:15px}
+.sticky .cta{height:56px;font-size:17px;padding:0 28px;box-shadow:none}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sticky,.cta{transition:none}}
+@media (max-width:860px){
+ section{padding:72px 0}
+ .hero .grid,.pgrid,.steps,.ex .row,.install .grid,.faq .grid{grid-template-columns:1fr}
+ .hero h1{font-size:2.3rem}.hero .sub{font-size:18px}.hero .shot{aspect-ratio:auto;max-height:420px}
+ .cta{width:100%;padding:0 20px}
+ .facts .wrap{grid-template-columns:1fr 1fr}.facts b{font-size:24px}.facts div{font-size:13px}
+ td:first-child{width:auto}table{font-size:15px}
+ .final .cta{height:72px;font-size:19px}
+ .sticky{left:12px;right:12px;transform:translateY(140%);justify-content:space-between;padding-left:18px}.sticky.on{transform:none}
+ .sticky span{font-size:13px}.sticky .cta{width:auto}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="wrap top"><img src="icon.png" alt="">landing-conversion</div>
+  <div class="wrap grid">
+    <div>
+      <h1>Лендинг, который <em>продаёт</em>, за 1 промпт</h1>
+      <p class="sub">Скилл для Claude. Пишешь «сделай лендинг для моего курса», получаешь бриф, тексты с двумя заголовками для A/B и готовую страницу под телефон.</p>
+      <div class="act"><a class="cta" href="#install">Установить скилл →</a>
+      <p class="micro">Бесплатно · MIT · Claude Code, claude.ai, Cursor, Codex</p></div>
+    </div>
+    <div class="shot"><img src="img/example-desktop.jpg" alt="Пример лендинга, собранного скиллом: сервис видеопоздравлений"></div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap">
+  <div><b>10</b>блоков, у каждого одна задача</div>
+  <div><b>8</b>ниш со своей стратегией</div>
+  <div><b>2</b>заголовка для A/B в каждом лендинге</div>
+  <div><b>0</b>выдуманных отзывов и таймеров</div>
+</div></section>
+
+<section class="pains"><div class="wrap">
+  <h2>Знакомо?</h2>
+  <div class="pgrid">
+    <div class="pain"><p>«Попросил ИИ сделать лендинг. Красиво, но никто не нажимает»</p><span>Одна цель на страницу. Каждый блок ведёт к кнопке или удаляется.</span></div>
+    <div class="pain"><p>«На первом экране три кнопки и “быстро и качественно”»</p><span>Заголовок до 7 слов с цифрой. Одна кнопка, которая называет результат.</span></div>
+    <div class="pain"><p>«Шаблоны предлагают выдумать отзывы и вечный таймер»</p><span>Реальная срочность и реальные лимиты. Работает и не ломает доверие.</span></div>
+    <div class="pain"><p>«На телефоне всё разъезжается»</p><span>Mobile-first и проверка в браузере на 375 px перед сдачей.</span></div>
+  </div>
+  <div class="ctarow"><a class="cta" href="#install">Установить скилл →</a><p class="micro">Одна команда, меньше минуты</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Что делает скилл</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Собирает бриф</h3><p>Продукт, одно действие, аудитория, реальные цифры. Чего нет, помечает [NEED], а не выдумывает.</p></div>
+    <div class="step"><b>2</b><h3>Выбирает стратегию ниши</h3><p>AI-сервис, SaaS, приложение, курс, товар, услуги, событие, агентство.</p></div>
+    <div class="step"><b>3</b><h3>Пишет тексты</h3><p>Боли голосом клиента, выгоды-результаты, FAQ из возражений. Каждую строку проверяет тремя вопросами.</p></div>
+    <div class="step"><b>4</b><h3>Верстает</h3><p>В твоём стеке или одним HTML. Sticky-кнопка, popup на выходе, CTA каждые две секции.</p></div>
+    <div class="step"><b>5</b><h3>Проверяет</h3><p>Открывает страницу на 1440 и 375 px и проходит чек-лист из 15 пунктов.</p></div>
+    <div class="step"><b>6</b><h3>Отдаёт всё</h3><p>Бриф, страницу, скриншоты и список того, что нужно дособрать.</p></div>
+  </div>
+</div></section>
+
+<section class="ex"><div class="wrap">
+  <h2>Как это выглядит</h2>
+  <div class="row">
+    <figure><div><img src="img/example-desktop.jpg" alt="Десктоп-версия примера"></div><figcaption>Десктоп: оффер, боли, решение, тарифы, FAQ, финал</figcaption></figure>
+    <figure><div><img src="img/example-mobile.jpg" alt="Первый экран на телефоне"></div><figcaption>Телефон: обещание и кнопка без прокрутки</figcaption></figure>
+    <figure><div><img src="img/example-popup.jpg" alt="Popup на выходе на телефоне"></div><figcaption>Popup на выходе: полезное предложение вместо фейковой скидки</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Срочность без вранья</h2>
+  <table>
+    <tr><th>Обычный шаблон</th><th>Что делает скилл</th></tr>
+    <tr><td>Вечный таймер «до конца акции»</td><td>Отсчёт до реальной даты: праздник, старт потока, последний день доставки</td></tr>
+    <tr><td>«Осталось 7 мест из 50»</td><td>Реальный лимит: группа, склад, слоты в календаре</td></tr>
+    <tr><td>Придуманные отзывы</td><td>Слоты под настоящие отзывы и демо результата, пока их нет</td></tr>
+    <tr><td>«Выбирают 78% покупателей»</td><td>Плашка с реальной причиной выбрать тариф</td></tr>
+    <tr><td>«Мария из Казани купила 4 минуты назад»</td><td>Лента реальных заказов из базы или ничего</td></tr>
+  </table>
+</div></section>
+
+<section class="install" id="install"><div class="wrap">
+  <h2>Установи за одну команду</h2>
+  <div class="grid">
+    <div class="box"><h3>Claude Code</h3><p>Плагин из маркетплейса. Добавь, затем установи.</p>
+      <div class="cmd"><code>/plugin marketplace add ExCoder/landing-conversion</code><button class="copy">Копировать</button></div>
+      <div class="cmd"><code>/plugin install landing-conversion@landing-conversion</code><button class="copy">Копировать</button></div></div>
+    <div class="box"><h3>Любой агент со скиллами</h3><p>Claude Code, Cursor, Codex и другие через skills.sh.</p>
+      <div class="cmd"><code>npx skills add ExCoder/landing-conversion</code><button class="copy">Копировать</button></div></div>
+    <div class="box"><h3>claude.ai и Claude Desktop</h3><p>Скачай файл скилла и загрузи его в «Настройки → Возможности → Skills».</p>
+      <div class="cmd" style="font-family:inherit"><code><a href="https://github.com/ExCoder/landing-conversion/releases/latest">landing-conversion.skill из Releases →</a></code></div></div>
+    <div class="box"><h3>Вручную</h3><p>Скопируй папку скилла в свои скиллы.</p>
+      <div class="cmd"><code>cp -R skills/landing-conversion ~/.claude/skills/</code><button class="copy">Копировать</button></div></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap grid">
+  <h2>Ещё сомневаешься?</h2>
+  <div class="qa">
+    <div><b>Это платно?</b><p>Нет. Лицензия MIT: ставь, меняй, используй в коммерческих проектах.</p></div>
+    <div><b>У меня нет отзывов и цифр. Получится?</b><p>Да. Скилл возьмёт реальные факты о продукте и пометит, что дособрать. Страница выйдет честной уже сегодня.</p></div>
+    <div><b>Подойдёт для моей ниши?</b><p>В скилле стратегии для 8 ниш. Смешанную нишу он соберёт из ближайших.</p></div>
+    <div><b>А если у меня свой дизайн?</b><p>Твой DESIGN.md и бренд главнее. Конфликты скилл назовёт как гипотезы для A/B.</p></div>
+    <div><b>На каком языке тексты?</b><p>По умолчанию на русском, на «ты» для B2C и на «вы» для B2B. Голос проекта сохраняется.</p></div>
+  </div>
+</div></section>
+
+<section class="final" id="final"><div class="wrap">
+  <h2>Следующий лендинг пусть продаёт</h2>
+  <a class="cta" href="#install">Установить скилл →</a>
+  <p class="micro">Бесплатно · MIT · <a href="https://github.com/ExCoder/landing-conversion">Исходники на GitHub</a></p>
+</div></section>
+
+<footer><div class="wrap"><span>landing-conversion · MIT</span><span>Правила CRO и копирайтинга адаптированы из <a href="https://github.com/coreyhaines31/marketingskills">coreyhaines31/marketingskills</a></span></div></footer>
+
+<div class="sticky"><span>Бесплатный скилл для Claude</span><a class="cta" href="#install">Установить</a></div>
+
+<script>
+const sticky=document.querySelector('.sticky');let past=false,end=false;
+const upd=()=>sticky.classList.toggle('on',past&&!end);
+new IntersectionObserver(([e])=>{past=!e.isIntersecting;upd()}).observe(hero);
+const vis=new Set;const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target));end=vis.size>0;upd()});[final,install].forEach(s=>io.observe(s));
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Скопировано';setTimeout(()=>b.textContent='Копировать',1500)});
+</script>
+</body>
+</html>
