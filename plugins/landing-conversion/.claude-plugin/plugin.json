@@ -19,5 +19,8 @@
     "a-b-testing",
     "russian"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/ExCoder/landing-conversion/issues",
+  "documentationUrl": "https://github.com/ExCoder/landing-conversion#readme",
+  "privacyPolicyUrl": "https://github.com/ExCoder/landing-conversion/blob/main/PRIVACY.md"
 }
