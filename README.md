@@ -1,4 +1,4 @@
-<p align="center"><img src=".claude-plugin/icon.png" width="96" alt=""></p>
+<p align="center"><img src="plugins/landing-conversion/.claude-plugin/icon.png" width="96" alt=""></p>
 
 <h1 align="center">landing-conversion</h1>
 
@@ -41,7 +41,7 @@
 
 ## Пример
 
-Лендинг сервиса видеопоздравлений, собранный по скиллу. Полная страница и бриф лежат в [`skills/landing-conversion/assets/`](skills/landing-conversion/assets/).
+Лендинг сервиса видеопоздравлений, собранный по скиллу. Страница — [`examples/dari/`](examples/dari/index.html), бриф — [`example-brief.md`](plugins/landing-conversion/skills/landing-conversion/assets/example-brief.md).
 
 | Десктоп | Телефон | Popup на выходе |
 |---|---|---|
@@ -64,14 +64,14 @@ npx skills add ExCoder/landing-conversion
 
 **claude.ai / Claude Desktop:** скачай `landing-conversion.skill` из [Releases](https://github.com/ExCoder/landing-conversion/releases) и загрузи в *Настройки → Возможности → Skills*.
 
-**Вручную:** скопируй `skills/landing-conversion/` в `~/.claude/skills/`.
+**Вручную:** скопируй `plugins/landing-conversion/skills/landing-conversion/` в `~/.claude/skills/`.
 
 Дальше просто пиши: «сделай лендинг для моего курса по английскому», «прокачай первый экран», «почему страница не конвертит». Скилл включится сам.
 
 ## Что внутри
 
 ```
-skills/landing-conversion/
+plugins/landing-conversion/skills/landing-conversion/
 ├── SKILL.md                 процесс из 6 шагов
 ├── references/
 │   ├── blueprint.md         бриф, 10 блоков, обязательные элементы, честные замены
@@ -79,8 +79,9 @@ skills/landing-conversion/
 │   ├── genres.md            адаптация под 8 ниш
 │   └── visual.md            цвет, шрифты, кнопки, чек-лист вёрстки
 └── assets/
-    ├── example-page.html    эталонная страница (sticky, exit popup, mobile)
-    └── example-brief.md     заполненный бриф к ней
+    ├── example-brief.md     заполненный бриф эталонного лендинга
+    └── example-*.jpg        его скриншоты (десктоп, телефон, popup)
+examples/dari/index.html     исходник эталонной страницы (sticky, exit popup, mobile)
 ```
 
 ## Благодарности

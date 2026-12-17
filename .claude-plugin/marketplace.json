@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "landing-conversion",
-      "source": "./",
+      "source": "./plugins/landing-conversion",
       "description": "Conversion landing pages for any niche, without fake social proof."
     }
   ],
