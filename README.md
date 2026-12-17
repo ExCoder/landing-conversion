@@ -79,8 +79,7 @@ plugins/landing-conversion/skills/landing-conversion/
 │   ├── genres.md            адаптация под 8 ниш
 │   └── visual.md            цвет, шрифты, кнопки, чек-лист вёрстки
 └── assets/
-    ├── example-brief.md     заполненный бриф эталонного лендинга
-    └── example-*.jpg        его скриншоты (десктоп, телефон, popup)
+    └── example-brief.md     заполненный бриф эталонного лендинга
 examples/dari/index.html     исходник эталонной страницы (sticky, exit popup, mobile)
 ```
 
